@@ -1,6 +1,6 @@
 # SEYN — Landing Page
 
-Brand landing page for the SEYN ecosystem at [www.seyn.co.uk](https://www.seyn.co.uk).
+SEYN: music, apps and philosophy at [www.seyn.co.uk](https://www.seyn.co.uk).
 
 ## Tech Stack
 
@@ -20,7 +20,13 @@ npm run dev
 2. Import in Vercel dashboard
 3. Point `www.seyn.co.uk` DNS to Vercel
 
+## Editing content
+
+Everything editable (song titles, release status, Spotify links, app copy,
+the philosophy text) is in `src/content.js`. Pages: `/`, `/music`, `/apps`, `/about`.
+
 ## Products
 
-- **Seynsei** — Social confidence coach ([seynse.seyn.co.uk](https://seynsei.seyn.co.uk))
-
+- **SEYNSEI**: social confidence coach ([seynsei.seyn.co.uk](https://seynsei.seyn.co.uk)), plus its evaluation judge
+- **SCREYN**: buy-to-let vs buy-to-flip property deal analyser
+- **RECYN**: recall system for appointment-based businesses ([recall.seyn.co.uk](https://recall.seyn.co.uk))

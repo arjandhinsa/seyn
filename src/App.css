@@ -48,7 +48,7 @@ nav { position: sticky; top: 0; z-index: 50; background: rgba(244, 242, 236, 0.8
 .nav-links .btn:hover { color: var(--paper); }
 
 /* ---- hero ---- */
-.hero { padding: 96px 0 84px; position: relative; }
+.hero { padding-top: 96px; padding-bottom: 84px; position: relative; }
 .hero h1 { font-family: 'Fraunces', serif; font-weight: 300; font-size: clamp(46px, 8.5vw, 104px); line-height: 0.98; letter-spacing: -0.015em; max-width: 11ch; }
 .hero h1 .u { font-style: italic; font-weight: 400; border-bottom: 4px solid var(--teal); padding-bottom: 0.02em; }
 .hero .sub { margin-top: 30px; font-size: 17px; color: var(--ink-2); max-width: 46ch; }
@@ -62,7 +62,7 @@ nav { position: sticky; top: 0; z-index: 50; background: rgba(244, 242, 236, 0.8
 @media (prefers-reduced-motion: reduce) { .eye .lid { animation: none; } }
 
 /* ---- sections & ledgers ---- */
-.section { padding: 84px 0; }
+.section { padding-top: 84px; padding-bottom: 84px; }
 .sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 36px; }
 .sec-head h2 { font-family: 'Fraunces', serif; font-weight: 400; font-size: clamp(28px, 4vw, 42px); letter-spacing: -0.01em; }
 .ledger { border-top: 1px solid var(--rule); }
@@ -98,7 +98,7 @@ nav { position: sticky; top: 0; z-index: 50; background: rgba(244, 242, 236, 0.8
 
 /* ---- work band ---- */
 .band { background: var(--night); color: #EDE8DD; position: relative; overflow: hidden; }
-#beam { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(340px circle at var(--mx, 70%) var(--my, 30%), rgba(140, 195, 195, 0.13), transparent 70%); }
+.beam { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(340px circle at var(--mx, 70%) var(--my, 30%), rgba(140, 195, 195, 0.13), transparent 70%); }
 .band .eyebrow { color: var(--teal-soft); }
 .band .sec-head h2 { color: #EDE8DD; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
@@ -158,3 +158,61 @@ footer { padding: 56px 0 40px; }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; border-radius: 4px; }
+
+/* =====================================================
+ * v2 — SEYN as music, apps, philosophy (Nov 2026)
+ * ===================================================== */
+
+/* nav active page */
+.nav-links a[aria-current='page'] { color: var(--ink); border-bottom: 1.5px solid var(--teal); padding-bottom: 2px; }
+
+/* page heroes (music / apps / philosophy) */
+.hero--page { padding-top: 80px; padding-bottom: 56px; }
+.hero--page .hero-meta { margin-bottom: 48px; }
+.hero--page h1 { max-width: 14ch; }
+.hero .dot-end { color: var(--teal); }
+.section--tight { padding-top: 32px; }
+
+/* ledger rows that are links */
+.row--link { cursor: pointer; }
+.row--link:hover h3 { color: var(--teal-deep); }
+
+/* tracklist */
+.song h3 { font-size: 21px; }
+.song h3.untitled { font-style: italic; font-weight: 300; color: var(--sage); }
+.song p { font-size: 13.5px; letter-spacing: 0.02em; }
+.song .tag--muted { color: var(--sage); }
+.song--out h3 { color: var(--ink); }
+.song--out .tag:hover { color: var(--teal); }
+
+/* playlist */
+.playlist { width: 100%; height: 380px; border: 0; border-radius: 16px; display: block; }
+.band .card--reserved { min-height: 200px; }
+
+/* apps */
+.cards--three { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.band .card { display: flex; flex-direction: column; }
+.band .card > .go:last-child { margin-top: auto; padding-top: 22px; align-self: flex-start; }
+.card .dot--wip, .dot--wip { background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+.go--muted { color: #8C8576 !important; border-bottom-style: dashed !important; cursor: default; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.chips span { font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal-soft); border: 1px solid rgba(140, 195, 195, 0.3); border-radius: 999px; padding: 4px 11px; }
+.sub-item { margin-top: 22px; padding-top: 18px; border-top: 1px dashed rgba(237, 232, 221, 0.16); }
+.sub-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sub-item h4 { font-family: 'Fraunces', serif; font-weight: 400; font-style: italic; font-size: 18px; color: #EDE8DD; }
+.sub-item .soon { font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.sub-item p { margin-top: 8px; }
+.sub-item .go { margin-top: 12px; }
+
+/* philosophy */
+.essay { margin-top: 40px; max-width: 62ch; display: grid; gap: 18px; font-size: 16px; color: var(--ink-2); }
+.row--principle { grid-template-columns: 64px 1fr 1.4fr; }
+.placeholder { color: var(--sage) !important; font-style: italic; }
+@media (max-width: 760px) {
+  .row--principle { grid-template-columns: 44px 1fr; }
+}
+@media (max-width: 760px) {
+  .song { grid-template-columns: 44px 1fr auto; grid-template-rows: auto; padding: 16px 4px; }
+  .song p { display: none; }
+  .song .tag { display: inline; }
+}
