@@ -164,6 +164,8 @@ export const DIVISIONS = [
   },
 ]
 
+// Not shown on the site for now. Capital goes back on the home page
+// (as row IV.) once SEYN has reached that scale.
 export const LATER = {
   idx: 'IV.',
   name: 'Capital',

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import { APPS, ABOUT, CONTACT, DIVISIONS, LATER } from './content'
+import { APPS, ABOUT, CONTACT, DIVISIONS } from './content'
 
 /* ---------------------------------------------------------------
  * Tiny router — no dependency. Pages live at /, /systems,
@@ -264,12 +264,6 @@ function Home() {
               <span className="tag">{d.tag} →</span>
             </Link>
           ))}
-          <div className="row row--later">
-            <span className="idx">{LATER.idx}</span>
-            <h3>{LATER.name}</h3>
-            <p>{LATER.blurb}</p>
-            <span className="tag">{LATER.tag}</span>
-          </div>
         </div>
       </section>
 
