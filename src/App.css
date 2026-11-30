@@ -216,3 +216,16 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
   .song p { display: none; }
   .song .tag { display: inline; }
 }
+
+/* ---- divisions ---- */
+.row--later { opacity: 0.5; cursor: default; }
+.row--later:hover { background: none; }
+.fine { font-size: 13px; line-height: 1.6; color: #8C8576; max-width: 640px; margin-top: 28px; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; }
+/* keep home ledger columns aligned whatever the tag length */
+.row--link, .row--later { grid-template-columns: 64px 1fr 1.2fr 130px; }
+.row--link .tag, .row--later .tag { text-align: right; }
+@media (max-width: 760px) {
+  .row--link, .row--later { grid-template-columns: 44px 1fr; }
+  .sec-head { flex-wrap: wrap; gap: 6px 16px; }
+}

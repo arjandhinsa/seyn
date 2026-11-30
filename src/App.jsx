@@ -1,22 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import {
-  APPS,
-  LISTENING_PLAYLIST,
-  ABOUT,
-  SONGS,
-  SONG_STATUS,
-} from './content'
+import { APPS, ABOUT, CONTACT, DIVISIONS, LATER } from './content'
 
 /* ---------------------------------------------------------------
- * Tiny router — no dependency. Pages live at /, /music, /apps,
- * /about. vercel.json rewrites every path to index.html.
+ * Tiny router — no dependency. Pages live at /, /systems,
+ * /property, /marketing and /about. /apps still works (old links).
+ * vercel.json rewrites every path to index.html.
  * -------------------------------------------------------------*/
 
 const PAGES = {
   '/': { title: 'SEYN — be seyn', Page: Home },
-  '/music': { title: 'Music — SEYN', Page: Music },
-  '/apps': { title: 'Apps — SEYN', Page: Apps },
+  '/systems': { title: 'Systems — SEYN', Page: Systems },
+  '/property': { title: 'Property — SEYN', Page: Property },
+  '/marketing': { title: 'Marketing — SEYN', Page: Marketing },
+  '/apps': { title: 'Systems — SEYN', Page: Systems },
   '/about': { title: 'About — SEYN', Page: About },
 }
 
@@ -123,6 +120,14 @@ const MARKS = {
       <path d="M36 58 V44 M36 44 L28 36 M36 44 L44 36" {...MARK} strokeWidth="4.5" />
     </>
   ),
+  // rising bars and a signal arc: growth
+  marketing: (
+    <>
+      <path d="M16 58 V46 M30 58 V36 M44 58 V26" {...MARK} strokeWidth="6" />
+      <path d="M50 14 A14 14 0 0 1 60 28" {...MARK} strokeWidth="4.5" />
+      <circle cx="58" cy="44" r="5" fill="#6FA3A3" />
+    </>
+  ),
   // a returning loop: recall
   recyn: (
     <>
@@ -206,51 +211,38 @@ function PageHero({ eyebrow, title, children }) {
  * Pages
  * -------------------------------------------------------------*/
 
-const PILLARS = [
-  {
-    idx: 'I.',
-    name: 'Apps',
-    to: '/apps',
-    blurb: 'SEYNSEI, SCREYN and RECYN. Tools that help people and businesses see clearly.',
-    tag: 'tools',
-  },
-  {
-    idx: 'II.',
-    name: 'Music',
-    to: '/music',
-    blurb: 'ANIMA. Twenty-seven songs, released one at a time. Plus what SEYN is listening to.',
-    tag: 'sound',
-  },
-  {
-    idx: 'III.',
-    name: 'About',
-    to: '/about',
-    blurb: 'The one idea underneath all of it.',
-    tag: 'unity',
-  },
-]
+function CallButton({ solid = false }) {
+  return (
+    <a
+      className={`btn${solid ? ' btn--solid' : ''}`}
+      href={CONTACT.href}
+      {...(CONTACT.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+    >
+      {CONTACT.label}
+    </a>
+  )
+}
 
 function Home() {
   return (
     <>
       <header className="hero wrap" id="top">
         <div className="hero-meta eyebrow">
-          <span>SEYN · apps and music</span>
+          <span>SEYN · systems · property · marketing</span>
           <span>United Kingdom</span>
         </div>
         <h1>
           Be <span className="u">seyn</span>.
         </h1>
         <p className="sub">
-          Everyone wants to be seen. Everyone needs to be. SEYN makes apps and
-          music around one idea: being seen as your authentic self.
+          Systems that make businesses, property and artists perform. AI and
+          automation, property analysis and marketing, each one built and
+          tested on real work first.
         </p>
         <div className="ctas">
-          <Link className="btn btn--solid" to="/apps">
-            See the apps
-          </Link>
-          <Link className="btn" to="/music">
-            Hear the music
+          <CallButton solid />
+          <Link className="btn" to="/systems">
+            See what we do
           </Link>
         </div>
         <Eye />
@@ -264,14 +256,20 @@ function Home() {
           <span className="eyebrow">one idea</span>
         </div>
         <div className="ledger rv">
-          {PILLARS.map((p) => (
-            <Link className="row row--link" to={p.to} key={p.to}>
-              <span className="idx">{p.idx}</span>
-              <h3>{p.name}</h3>
-              <p>{p.blurb}</p>
-              <span className="tag">{p.tag} →</span>
+          {DIVISIONS.map((d) => (
+            <Link className="row row--link" to={d.to} key={d.key}>
+              <span className="idx">{d.idx}</span>
+              <h3>{d.name}</h3>
+              <p>{d.blurb}</p>
+              <span className="tag">{d.tag} →</span>
             </Link>
           ))}
+          <div className="row row--later">
+            <span className="idx">{LATER.idx}</span>
+            <h3>{LATER.name}</h3>
+            <p>{LATER.blurb}</p>
+            <span className="tag">{LATER.tag}</span>
+          </div>
         </div>
       </section>
 
@@ -282,72 +280,6 @@ function Home() {
           <em>seyn.</em>
         </p>
       </section>
-    </>
-  )
-}
-
-function Music() {
-  const done = SONGS.filter((s) => s.status === 'out').length
-  return (
-    <>
-      <PageHero eyebrow="Music · ANIMA" title={<>ANIMA<span className="dot-end">.</span></>}>
-        {SONGS.length} songs. Production is finished and the vocals are being
-        recorded now. Each song comes out as a single, in order, and then they
-        come together as the record.
-      </PageHero>
-
-      <section className="section section--tight wrap" id="anima">
-        <div className="sec-head rv">
-          <h2>
-            The <em className="serif italic">tracklist</em>
-          </h2>
-          <span className="eyebrow">
-            {done} of {SONGS.length} out
-          </span>
-        </div>
-        <div className="ledger rv">
-          {SONGS.map((s) => {
-            const out = s.status === 'out' && s.spotify
-            return (
-              <div className={`row song${out ? ' song--out' : ''}`} key={s.no}>
-                <span className="idx">{s.no}</span>
-                <h3 className={s.title ? '' : 'untitled'}>{s.title || 'Untitled'}</h3>
-                <p>{SONG_STATUS[s.status]}</p>
-                {out ? (
-                  <a className="tag" href={s.spotify} target="_blank" rel="noopener noreferrer">
-                    Spotify →
-                  </a>
-                ) : (
-                  <span className="tag tag--muted">soon</span>
-                )}
-              </div>
-            )
-          })}
-        </div>
-      </section>
-
-      <Band id="listening">
-        <div className="sec-head rv">
-          <h2>On rotation</h2>
-          <span className="eyebrow">what SEYN is listening to</span>
-        </div>
-        <div className="rv">
-          {LISTENING_PLAYLIST ? (
-            <iframe
-              className="playlist"
-              title="SEYN on rotation — Spotify playlist"
-              src={LISTENING_PLAYLIST.replace('open.spotify.com/', 'open.spotify.com/embed/')}
-              loading="lazy"
-              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            />
-          ) : (
-            <div className="card card--reserved">
-              <h3>The playlist is coming.</h3>
-              <p>A running list of what's on repeat while ANIMA gets finished.</p>
-            </div>
-          )}
-        </div>
-      </Band>
     </>
   )
 }
@@ -395,28 +327,90 @@ function AppCard({ app }) {
   )
 }
 
-function Apps() {
+function LabCard({ lab }) {
+  return (
+    <div className="card">
+      <Status label={lab.status} />
+      <Mark name={lab.mark} />
+      <h3>{lab.name}</h3>
+      <div className="tagline">{lab.tagline}</div>
+      <p>{lab.body}</p>
+      <span className="go go--muted">{lab.footer}</span>
+    </div>
+  )
+}
+
+function Division({ d }) {
+  const products = APPS.filter((a) => d.products.includes(a.key))
   return (
     <>
-      <PageHero eyebrow="Apps · in progress" title={<>The <span className="u">apps</span>.</>}>
-        Three tools, all being built and tested on real people before they're
-        released. Each one is about helping someone see clearly: themselves,
-        a deal, or the clients who are slipping away.
+      <PageHero
+        eyebrow={`${d.eyebrow} · ${d.status}`}
+        title={
+          <>
+            SEYN <span className="u">{d.name.toLowerCase()}</span>.
+          </>
+        }
+      >
+        {d.intro}
       </PageHero>
 
-      <Band id="apps">
+      <section className="section section--tight wrap">
         <div className="sec-head rv">
-          <h2>Being built</h2>
-          <span className="eyebrow">{APPS.length} in progress</span>
+          <h2>
+            What we <em className="serif italic">do</em>
+          </h2>
+          <span className="eyebrow">{d.services.length} services</span>
         </div>
-        <div className="cards cards--three rv">
-          {APPS.map((a) => (
-            <AppCard app={a} key={a.key} />
+        <div className="ledger rv">
+          {d.services.map((s, i) => (
+            <div className="row row--principle" key={s.title}>
+              <span className="idx">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
           ))}
         </div>
-      </Band>
+      </section>
+
+      {(products.length > 0 || d.lab) && (
+        <Band id={`${d.key}-work`}>
+          <div className="sec-head rv">
+            <h2>{d.workTitle}</h2>
+            <span className="eyebrow">{d.workEyebrow}</span>
+          </div>
+          <div className="cards cards--three rv">
+            {products.map((a) => (
+              <AppCard app={a} key={a.key} />
+            ))}
+            {d.lab && <LabCard lab={d.lab} />}
+          </div>
+        </Band>
+      )}
+
+      <section className="section wrap about">
+        <span className="eyebrow rv">Who it's for</span>
+        <p className="rv big-line">{d.forWho}</p>
+        {d.note && <p className="rv fine">{d.note}</p>}
+        <div className="cta-row rv">
+          <CallButton solid />
+        </div>
+      </section>
     </>
   )
+}
+
+const division = (key) => DIVISIONS.find((x) => x.key === key)
+
+// Function declarations (not consts) so PAGES at the top of the file can use them.
+function Systems() {
+  return <Division d={division('systems')} />
+}
+function Property() {
+  return <Division d={division('property')} />
+}
+function Marketing() {
+  return <Division d={division('marketing')} />
 }
 
 function About() {
@@ -461,8 +455,9 @@ function About() {
  * -------------------------------------------------------------*/
 
 const NAV = [
-  { to: '/apps', label: 'Apps' },
-  { to: '/music', label: 'Music' },
+  { to: '/systems', label: 'Systems' },
+  { to: '/property', label: 'Property' },
+  { to: '/marketing', label: 'Marketing' },
   { to: '/about', label: 'About' },
 ]
 
@@ -524,6 +519,8 @@ export default function App() {
             </div>
           </div>
           <div className="foot-links rv">
+            <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+            <br />
             <a href="https://instagram.com/getseyn" target="_blank" rel="noopener noreferrer">
               @getseyn
             </a>{' '}

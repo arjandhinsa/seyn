@@ -3,56 +3,6 @@
  * Pages read from here; you shouldn't need to touch App.jsx.
  * -------------------------------------------------------------*/
 
-/* ---- MUSIC ------------------------------------------------- */
-
-// Paste the playlist's share link, e.g.
-// 'https://open.spotify.com/playlist/37i9dQZF1DX...'
-// Leave null to show the "playlist coming" placeholder.
-export const LISTENING_PLAYLIST = null
-
-// One object per song, in release order.
-// title:   null shows "Untitled" until you name it
-// status:  'vocals'   = production done, vocals pending
-//          'recorded' = vocals done, not out yet
-//          'out'      = released (add the spotify link)
-// spotify: track link once it's out
-// Need 28? Copy the last line and bump the number.
-export const SONGS = [
-  { no: '01', title: 'as above, so below', status: 'vocals', spotify: null },
-  { no: '02', title: 'bone', status: 'vocals', spotify: null },
-  { no: '03', title: 'cdg', status: 'vocals', spotify: null },
-  { no: '04', title: 'checks', status: 'vocals', spotify: null },
-  { no: '05', title: 'come here', status: 'vocals', spotify: null },
-  { no: '06', title: 'crushing', status: 'vocals', spotify: null },
-  { no: '07', title: 'dopamine', status: 'vocals', spotify: null },
-  { no: '08', title: 'dream', status: 'vocals', spotify: null },
-  { no: '09', title: 'fall', status: 'vocals', spotify: null },
-  { no: '10', title: 'fated', status: 'vocals', spotify: null },
-  { no: '11', title: 'h.o.e', status: 'vocals', spotify: null },
-  { no: '12', title: 'home', status: 'vocals', spotify: null },
-  { no: '13', title: 'i am that i am', status: 'vocals', spotify: null },
-  { no: '14', title: 'i dont miss you', status: 'vocals', spotify: null },
-  { no: '15', title: 'if you ask me', status: 'vocals', spotify: null },
-  { no: '16', title: 'miss you\'s', status: 'vocals', spotify: null },
-  { no: '17', title: 'myslf', status: 'vocals', spotify: null },
-  { no: '18', title: 'palms', status: 'vocals', spotify: null },
-  { no: '19', title: 'right left', status: 'vocals', spotify: null },
-  { no: '20', title: 'see free', status: 'vocals', spotify: null },
-  { no: '21', title: 'tell me a lie', status: 'vocals', spotify: null },
-  { no: '22', title: 'the best i\'ve never had', status: 'vocals', spotify: null },
-  { no: '23', title: 'two', status: 'vocals', spotify: null },
-  { no: '24', title: 'unity', status: 'vocals', spotify: null },
-  { no: '25', title: 'want 2 want 2', status: 'vocals', spotify: null },
-  { no: '26', title: 'weak', status: 'vocals', spotify: null },
-  { no: '27', title: 'tax free', status: 'vocals', spotify: null },
-]
-
-export const SONG_STATUS = {
-  vocals: 'Vocals in progress',
-  recorded: 'Coming soon',
-  out: 'Out now',
-}
-
 /* ---- APPS -------------------------------------------------- */
 
 export const APPS = [
@@ -60,7 +10,7 @@ export const APPS = [
     key: 'seynsei',
     name: 'SEYNSEI',
     tagline: 'Social confidence coach',
-    status: 'In progress',
+    status: 'Research',
     body:
       'Small real-world confidence challenges, graded from a moment of eye contact to the conversations you avoid. Rate the anxiety before and after, and talk it through with a calm, CBT-informed coach.',
     link: { href: 'https://github.com/arjandhinsa/seynsei', label: 'View on GitHub →' },
@@ -104,7 +54,7 @@ export const ABOUT = {
   essay: [
     '[ Paragraph one: what SEYN is, and why it exists. ]',
     '[ Paragraph two: being seen as your authentic self. ]',
-    '[ Paragraph three: why music, why apps, why both. ]',
+    '[ Paragraph three: why systems, property and marketing. ]',
     '[ Paragraph four: the mission, to make the whole world seyn. ]',
   ],
   principles: [
@@ -114,4 +64,109 @@ export const ABOUT = {
     { no: 'IV', title: '[ Principle ]', body: '[ One or two lines. ]' },
     { no: 'V', title: '[ Principle ]', body: '[ One or two lines. ]' },
   ],
+}
+
+/* ---- CONTACT ------------------------------------------------
+ * Where every "Book a call" button goes. Swap the href for your
+ * email (mailto:you@seyn.co.uk) or a booking link when you have one.
+ * -----------------------------------------------------------*/
+
+export const CONTACT = {
+  href: 'mailto:hello@seyn.co.uk?subject=15-minute%20call',
+  email: 'hello@seyn.co.uk',
+  label: 'Book a 15-minute call',
+}
+
+/* ---- DIVISIONS ---------------------------------------------
+ * The three parts of SEYN. Each one gets its own page
+ * (/systems, /property, /marketing) built from this list.
+ * `products` pulls cards from APPS above by key.
+ * -----------------------------------------------------------*/
+
+export const DIVISIONS = [
+  {
+    key: 'systems',
+    idx: 'I.',
+    name: 'Systems',
+    to: '/systems',
+    tag: 'automation',
+    blurb: 'AI and automation for businesses. Bring customers back, cut the admin, see where the money is.',
+    eyebrow: 'SEYN Systems',
+    status: 'taking clients',
+    intro:
+      'AI and automation for small and mid-sized businesses. We build the systems that bring customers back, take the admin off your plate, and show you where the money is.',
+    services: [
+      { title: 'Recall and retention', body: 'Find the customers who are drifting away, and know who to contact first.' },
+      { title: 'Booking and follow-up', body: 'Reminders, rebooking and follow-ups that run without anyone chasing them.' },
+      { title: 'Admin automation', body: 'The repetitive work your team does every day, done automatically.' },
+      { title: 'Reporting', body: 'Simple dashboards that show what is working and what is not.' },
+    ],
+    forWho:
+      'Appointment-based businesses first: opticians, dentists, physios, vets, clinics and salons.',
+    workTitle: 'Built in-house',
+    workEyebrow: 'products and research',
+    products: ['recyn', 'seynsei'],
+  },
+  {
+    key: 'property',
+    idx: 'II.',
+    name: 'Property',
+    to: '/property',
+    tag: 'real assets',
+    blurb: 'Deal analysis for investors and landlords. Every deal run through the numbers before you commit.',
+    eyebrow: 'SEYN Property',
+    status: 'analysis and consulting',
+    intro:
+      'Property deal analysis for investors and landlords. Every deal run through the numbers before you commit: what it costs, what it earns, and whether to hold it or sell it.',
+    services: [
+      { title: 'Deal analysis', body: 'Purchase price, stamp duty, fees and refurb, all counted before you make an offer.' },
+      { title: 'Let or flip', body: 'Rental yield against resale profit, side by side, so the decision is clear.' },
+      { title: 'EPC upgrades', body: 'The cost of bringing a property up to standard, counted in from the start.' },
+      { title: 'Portfolio review', body: 'How your existing properties are performing, and what to do next.' },
+    ],
+    forWho: 'Buy-to-let landlords, new investors and small developers.',
+    note:
+      'SEYN Property provides analysis and consultancy only. We do not act as an estate agent or source deals for clients.',
+    workTitle: 'The engine',
+    workEyebrow: 'used on every deal',
+    products: ['screyn'],
+  },
+  {
+    key: 'marketing',
+    idx: 'III.',
+    name: 'Marketing',
+    to: '/marketing',
+    tag: 'growth',
+    blurb: 'Growth systems for small and mid-sized businesses and artists. A plan, a system, and the data to prove it.',
+    eyebrow: 'SEYN Marketing',
+    status: 'in the lab',
+    intro:
+      'Growth systems for small and mid-sized businesses and independent artists. A clear plan, a posting system that runs, and the data to show what actually grows.',
+    services: [
+      { title: 'Content systems', body: 'A repeatable plan for what to post, when, and why.' },
+      { title: 'Launches and releases', body: 'Product launches, singles and album rollouts, planned week by week.' },
+      { title: 'Growth tracking', body: 'What is reaching people, what is converting, and what to drop.' },
+      { title: 'Creative direction', body: 'One consistent look and voice across everything you put out.' },
+    ],
+    forWho: 'Small and mid-sized businesses, and independent artists.',
+    workTitle: 'The lab',
+    workEyebrow: 'tested on our own work first',
+    products: [],
+    lab: {
+      mark: 'marketing',
+      name: 'The SEYN lab',
+      tagline: 'Tested on our own releases',
+      status: 'In the lab',
+      body:
+        "Every method SEYN Marketing offers is tested on SEYN's own music first: release plans, content systems and growth tracking, with the numbers shared. Client work opens once the results are in.",
+      footer: 'Results coming soon',
+    },
+  },
+]
+
+export const LATER = {
+  idx: 'IV.',
+  name: 'Capital',
+  blurb: 'Where it all leads: investing in the businesses and property we understand best.',
+  tag: 'later',
 }
