@@ -50,19 +50,19 @@ export const APPS = [
  * -----------------------------------------------------------*/
 
 export const ABOUT = {
-  opening: 'Everyone wants to be seyn. Everyone needs to be seyn.',
+  opening: 'Easier, then better.',
   essay: [
-    '[ Paragraph one: what SEYN is, and why it exists. ]',
-    '[ Paragraph two: being seen as your authentic self. ]',
-    '[ Paragraph three: why systems, property and marketing. ]',
-    '[ Paragraph four: the mission, to make the whole world seyn. ]',
+    'Everyone wants to be seyn. SEYN is a creative studio that makes the unfulfilling parts of life and work easier, then helps you make the rest better, and builds a community where everyone gets to be seen.',
+    "Easier comes first. We automate the repetitive work that drains your time and attention. Better comes next. There's a lot to learn in and around that work, and the time we give back goes into something that grows you or your business. Easier on its own isn't the goal: free time with nothing new in it turns into boredom.",
+    "Systems automates the processes that waste your time, then learns from the data they produce, so the same effort returns far more. Property puts the numbers in front of you before you commit to the biggest purchase most people ever make, so a deal is a decision, not a gamble. Marketing makes sure the right people see what you've built, because your work can solve someone else's problem only if they can find it.",
+    "The mission is to make the whole world seyn: to get good work, good businesses and good people in front of the ones who need them. What you see here is the outside. Work with us, and you'll see the rest.",
   ],
   principles: [
-    { no: 'I', title: '[ Principle ]', body: '[ One or two lines. ]' },
-    { no: 'II', title: '[ Principle ]', body: '[ One or two lines. ]' },
-    { no: 'III', title: '[ Principle ]', body: '[ One or two lines. ]' },
-    { no: 'IV', title: '[ Principle ]', body: '[ One or two lines. ]' },
-    { no: 'V', title: '[ Principle ]', body: '[ One or two lines. ]' },
+    { no: 'I', title: 'Easier, then better', body: 'Automate what drains you, then reinvest the time in what grows you.' },
+    { no: 'II', title: 'Range is a strength', body: 'Many fields, worked on together, beat one thing done alone at all costs.' },
+    { no: 'III', title: 'Empathy first', body: 'Every system starts from the person it serves.' },
+    { no: 'IV', title: 'Proof before promises', body: "Every method is tested on our own work before it's offered for yours." },
+    { no: 'V', title: "Don't settle for fine", body: 'Fine is a ceiling. We build for better.' },
   ],
 }
 

@@ -2,3 +2,4 @@ node_modules
 
 _backup-*/
 dist/
+.DS_Store
