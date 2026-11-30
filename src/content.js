@@ -119,7 +119,7 @@ export const DIVISIONS = [
     intro:
       'Property deal analysis for investors and landlords. Every deal run through the numbers before you commit: what it costs, what it earns, and whether to hold it or sell it.',
     services: [
-      { title: 'Deal analysis', body: 'Purchase price, stamp duty, fees and refurb, all counted before you make an offer.' },
+      { title: 'Deal analysis', body: 'Price, stamp duty, fees and refurb, all counted before you make an offer.' },
       { title: 'Let or flip', body: 'Rental yield against resale profit, side by side, so the decision is clear.' },
       { title: 'EPC upgrades', body: 'The cost of bringing a property up to standard, counted in from the start.' },
       { title: 'Portfolio review', body: 'How your existing properties are performing, and what to do next.' },
