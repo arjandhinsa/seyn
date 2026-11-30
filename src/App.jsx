@@ -3,7 +3,7 @@ import './App.css'
 import {
   APPS,
   LISTENING_PLAYLIST,
-  PHILOSOPHY,
+  ABOUT,
   SONGS,
   SONG_STATUS,
 } from './content'
@@ -17,7 +17,7 @@ const PAGES = {
   '/': { title: 'SEYN — be seyn', Page: Home },
   '/music': { title: 'Music — SEYN', Page: Music },
   '/apps': { title: 'Apps — SEYN', Page: Apps },
-  '/about': { title: 'Philosophy — SEYN', Page: About },
+  '/about': { title: 'About — SEYN', Page: About },
 }
 
 function usePath() {
@@ -209,21 +209,21 @@ function PageHero({ eyebrow, title, children }) {
 const PILLARS = [
   {
     idx: 'I.',
-    name: 'Music',
-    to: '/music',
-    blurb: 'ANIMA. Twenty-seven songs, released one at a time. Plus what SEYN is listening to.',
-    tag: 'sound',
-  },
-  {
-    idx: 'II.',
     name: 'Apps',
     to: '/apps',
     blurb: 'SEYNSEI, SCREYN and RECYN. Tools that help people and businesses see clearly.',
     tag: 'tools',
   },
   {
+    idx: 'II.',
+    name: 'Music',
+    to: '/music',
+    blurb: 'ANIMA. Twenty-seven songs, released one at a time. Plus what SEYN is listening to.',
+    tag: 'sound',
+  },
+  {
     idx: 'III.',
-    name: 'Philosophy',
+    name: 'About',
     to: '/about',
     blurb: 'The one idea underneath all of it.',
     tag: 'unity',
@@ -235,22 +235,22 @@ function Home() {
     <>
       <header className="hero wrap" id="top">
         <div className="hero-meta eyebrow">
-          <span>SEYN · music, apps, philosophy</span>
+          <span>SEYN · apps and music</span>
           <span>United Kingdom</span>
         </div>
         <h1>
           Be <span className="u">seyn</span>.
         </h1>
         <p className="sub">
-          Everyone wants to be seen. Everyone needs to be. SEYN makes music and
-          apps around one idea: being seen as your authentic self.
+          Everyone wants to be seen. Everyone needs to be. SEYN makes apps and
+          music around one idea: being seen as your authentic self.
         </p>
         <div className="ctas">
-          <Link className="btn btn--solid" to="/music">
-            Hear the music
-          </Link>
-          <Link className="btn" to="/apps">
+          <Link className="btn btn--solid" to="/apps">
             See the apps
+          </Link>
+          <Link className="btn" to="/music">
+            Hear the music
           </Link>
         </div>
         <Eye />
@@ -261,7 +261,7 @@ function Home() {
           <h2>
             Three ways <em className="serif italic">in</em>
           </h2>
-          <span className="eyebrow">one philosophy</span>
+          <span className="eyebrow">one idea</span>
         </div>
         <div className="ledger rv">
           {PILLARS.map((p) => (
@@ -278,7 +278,7 @@ function Home() {
       <section className="section wrap about">
         <span className="eyebrow rv">The mission</span>
         <p className="rv big-line">
-          Many forms. One philosophy. To make the whole world{' '}
+          Many forms. One idea. To make the whole world{' '}
           <em>seyn.</em>
         </p>
       </section>
@@ -420,10 +420,10 @@ function Apps() {
 }
 
 function About() {
-  const P = PHILOSOPHY
+  const P = ABOUT
   return (
     <>
-      <PageHero eyebrow="Philosophy · about SEYN" title={<>One <span className="u">philosophy</span>.</>} />
+      <PageHero eyebrow="About · SEYN" title={<>About <span className="u">SEYN</span>.</>} />
 
       <section className="section section--tight wrap about">
         <span className="eyebrow rv">Why SEYN exists</span>
@@ -461,9 +461,9 @@ function About() {
  * -------------------------------------------------------------*/
 
 const NAV = [
-  { to: '/music', label: 'Music' },
   { to: '/apps', label: 'Apps' },
-  { to: '/about', label: 'Philosophy' },
+  { to: '/music', label: 'Music' },
+  { to: '/about', label: 'About' },
 ]
 
 function IgIcon() {

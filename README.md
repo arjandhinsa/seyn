@@ -1,6 +1,6 @@
 # SEYN — Landing Page
 
-SEYN: music, apps and philosophy at [www.seyn.co.uk](https://www.seyn.co.uk).
+SEYN: music and apps at [www.seyn.co.uk](https://www.seyn.co.uk).
 
 ## Tech Stack
 
@@ -23,7 +23,7 @@ npm run dev
 ## Editing content
 
 Everything editable (song titles, release status, Spotify links, app copy,
-the philosophy text) is in `src/content.js`. Pages: `/`, `/music`, `/apps`, `/about`.
+the About page text) is in `src/content.js`. Pages: `/`, `/music`, `/apps`, `/about`.
 
 ## Products
 

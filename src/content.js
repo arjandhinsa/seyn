@@ -63,7 +63,7 @@ export const APPS = [
     status: 'In progress',
     body:
       'Small real-world confidence challenges, graded from a moment of eye contact to the conversations you avoid. Rate the anxiety before and after, and talk it through with a calm, CBT-informed coach.',
-    link: { href: 'https://seynsei.seyn.co.uk', label: 'Visit SEYNSEI →' },
+    link: { href: 'https://github.com/arjandhinsa/seynsei', label: 'View on GitHub →' },
     sub: {
       name: 'The SEYNSEI judge',
       body:
@@ -79,7 +79,7 @@ export const APPS = [
     status: 'In progress',
     body:
       'Buy-to-let or buy-to-flip? Put in a property and see both paths side by side: rental yield against resale profit, with EPC upgrade costs counted in.',
-    link: null,
+    link: { href: 'https://github.com/arjandhinsa/screyn', label: 'View on GitHub →' },
   },
   {
     key: 'recyn',
@@ -89,17 +89,17 @@ export const APPS = [
     body:
       'Finds the clients who are about to drift away, and tells you who to call first. No two appointment businesses work the same way, so RECYN comes in versions built for each.',
     verticals: ['Optical', 'More to come'],
-    link: { href: 'https://recall.seyn.co.uk', label: 'See the live demo →' },
+    link: { href: 'https://github.com/arjandhinsa/recall-engine', label: 'View on GitHub →' },
   },
 ]
 
-/* ---- PHILOSOPHY (the About page) ---------------------------
+/* ---- ABOUT (the About page) ---------------------------------
  * Write your own words over the [ brackets ]. Any string that
  * starts with "[" is shown in the placeholder style, so you can
  * see at a glance what's still unwritten.
  * -----------------------------------------------------------*/
 
-export const PHILOSOPHY = {
+export const ABOUT = {
   opening: 'Everyone wants to be seyn. Everyone needs to be seyn.',
   essay: [
     '[ Paragraph one: what SEYN is, and why it exists. ]',
