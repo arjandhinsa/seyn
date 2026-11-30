@@ -54,7 +54,7 @@ export const ABOUT = {
   essay: [
     'Everyone wants to be seyn. SEYN is a creative studio that makes the unfulfilling parts of life and work easier, then helps you make the rest better, and builds a community where everyone gets to be seen.',
     "Easier comes first. We automate the repetitive work that drains your time and attention. Better comes next. There's a lot to learn in and around that work, and the time we give back goes into something that grows you or your business. Easier on its own isn't the goal: free time with nothing new in it turns into boredom.",
-    "Systems automates the processes that waste your time, then learns from the data they produce, so the same effort returns far more. Property puts the numbers in front of you before you commit to the biggest purchase most people ever make, so a deal is a decision, not a gamble. Marketing makes sure the right people see what you've built, because your work can solve someone else's problem only if they can find it. Wellbeing helps people feel at ease being seen at all, because none of the rest matters if you can't show up.",
+    "Systems automates the processes that waste your time, then learns from the data they produce, so the same effort returns far more. Property puts the numbers in front of you before you commit to the biggest purchase most people ever make, so a deal is a decision, not a gamble. Wellbeing helps people feel at ease being seen at all, because none of the rest matters if you can't show up.",
     "The mission is to make the whole world seyn: to get good work, good businesses and good people in front of the ones who need them. What you see here is the outside. Work with us, and you'll see the rest.",
   ],
   principles: [
@@ -79,7 +79,7 @@ export const CONTACT = {
 
 /* ---- DIVISIONS ---------------------------------------------
  * The three parts of SEYN. Each one gets its own page
- * (/systems, /property, /marketing) built from this list.
+ * (/systems, /property, /wellbeing) built from this list.
  * `products` pulls cards from APPS above by key.
  * -----------------------------------------------------------*/
 
@@ -132,44 +132,8 @@ export const DIVISIONS = [
     products: ['screyn'],
   },
   {
-    key: 'marketing',
-    idx: 'III.',
-    name: 'Marketing',
-    to: '/marketing',
-    tag: 'growth',
-    blurb: 'Growth systems for small and mid-sized businesses and artists. A plan, a system, and the data to prove it.',
-    eyebrow: 'SEYN Marketing',
-    status: 'in the lab',
-    // Hero reads "Get seyn." (get seen) instead of "SEYN marketing."
-    heroLead: 'Get',
-    // Subject line on the enquiry email, so marketing enquiries are easy to spot
-    enquirySubject: 'Get seyn',
-    intro:
-      'Growth systems for small and mid-sized businesses and independent artists. A clear plan, a posting system that runs, and the data to show what actually grows.',
-    services: [
-      { title: 'Content systems', body: 'A repeatable plan for what to post, when, and why.' },
-      { title: 'Launches and releases', body: 'Product launches, singles and album rollouts, planned week by week.' },
-      { title: 'Growth tracking', body: 'What is reaching people, what is converting, and what to drop.' },
-      { title: 'Creative direction', body: 'One consistent look and voice across everything you put out.' },
-    ],
-    forWho: 'Small and mid-sized businesses, and independent artists.',
-    workTitle: 'The lab',
-    workEyebrow: 'tested on our own work first',
-    products: [],
-    lab: {
-      mark: 'marketing',
-      name: 'The SEYN lab',
-      tagline: 'Tested on our own releases',
-      status: 'In the lab',
-      body:
-        "Every method SEYN Marketing offers is tested on SEYN's own music first: release plans, content systems and growth tracking, with the numbers shared. Client work opens once the results are in.",
-      footer: 'Follow it on @getseyn',
-      href: 'https://instagram.com/getseyn',
-    },
-  },
-  {
     key: 'wellbeing',
-    idx: 'IV.',
+    idx: 'III.',
     name: 'Wellbeing',
     to: '/wellbeing',
     tag: 'people',
