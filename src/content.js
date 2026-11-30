@@ -140,6 +140,10 @@ export const DIVISIONS = [
     blurb: 'Growth systems for small and mid-sized businesses and artists. A plan, a system, and the data to prove it.',
     eyebrow: 'SEYN Marketing',
     status: 'in the lab',
+    // Hero reads "Get seyn." (get seen) instead of "SEYN marketing."
+    heroLead: 'Get',
+    // Subject line on the enquiry email, so marketing enquiries are easy to spot
+    enquirySubject: 'Get seyn',
     intro:
       'Growth systems for small and mid-sized businesses and independent artists. A clear plan, a posting system that runs, and the data to show what actually grows.',
     services: [
@@ -159,7 +163,8 @@ export const DIVISIONS = [
       status: 'In the lab',
       body:
         "Every method SEYN Marketing offers is tested on SEYN's own music first: release plans, content systems and growth tracking, with the numbers shared. Client work opens once the results are in.",
-      footer: 'Results coming soon',
+      footer: 'Follow it on @getseyn',
+      href: 'https://instagram.com/getseyn',
     },
   },
 ]

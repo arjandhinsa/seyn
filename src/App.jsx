@@ -211,11 +211,12 @@ function PageHero({ eyebrow, title, children }) {
  * Pages
  * -------------------------------------------------------------*/
 
-function CallButton({ solid = false }) {
+function CallButton({ solid = false, subject }) {
+  const href = subject ? CONTACT.href.replace(/subject=[^&]*/, `subject=${encodeURIComponent(subject)}`) : CONTACT.href
   return (
     <a
       className={`btn${solid ? ' btn--solid' : ''}`}
-      href={CONTACT.href}
+      href={href}
       {...(CONTACT.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
     >
       {CONTACT.label}
@@ -329,7 +330,13 @@ function LabCard({ lab }) {
       <h3>{lab.name}</h3>
       <div className="tagline">{lab.tagline}</div>
       <p>{lab.body}</p>
-      <span className="go go--muted">{lab.footer}</span>
+      {lab.href ? (
+        <a className="go" href={lab.href} target="_blank" rel="noopener noreferrer">
+          {lab.footer}
+        </a>
+      ) : (
+        <span className="go go--muted">{lab.footer}</span>
+      )}
     </div>
   )
 }
@@ -341,9 +348,15 @@ function Division({ d }) {
       <PageHero
         eyebrow={`${d.eyebrow} · ${d.status}`}
         title={
-          <>
-            SEYN <span className="u">{d.name.toLowerCase()}</span>.
-          </>
+          d.heroLead ? (
+            <>
+              {d.heroLead} <span className="u">seyn</span>.
+            </>
+          ) : (
+            <>
+              SEYN <span className="u">{d.name.toLowerCase()}</span>.
+            </>
+          )
         }
       >
         {d.intro}
@@ -387,7 +400,7 @@ function Division({ d }) {
         <p className="rv big-line">{d.forWho}</p>
         {d.note && <p className="rv fine">{d.note}</p>}
         <div className="cta-row rv">
-          <CallButton solid />
+          <CallButton solid subject={d.enquirySubject} />
         </div>
       </section>
     </>
