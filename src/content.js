@@ -67,14 +67,14 @@ export const ABOUT = {
 }
 
 /* ---- CONTACT ------------------------------------------------
- * Where every "Book a call" button goes. Swap the href for your
+ * Where every "Make an enquiry" button goes. Swap the href for your
  * email (mailto:you@seyn.co.uk) or a booking link when you have one.
  * -----------------------------------------------------------*/
 
 export const CONTACT = {
-  href: 'mailto:hello@seyn.co.uk?subject=15-minute%20call',
+  href: 'mailto:hello@seyn.co.uk?subject=Enquiry',
   email: 'hello@seyn.co.uk',
-  label: 'Book a 15-minute call',
+  label: 'Make an enquiry',
 }
 
 /* ---- DIVISIONS ---------------------------------------------
