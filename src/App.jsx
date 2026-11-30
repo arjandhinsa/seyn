@@ -4,7 +4,7 @@ import { APPS, ABOUT, CONTACT, DIVISIONS } from './content'
 
 /* ---------------------------------------------------------------
  * Tiny router — no dependency. Pages live at /, /systems,
- * /property, /marketing and /about. /apps still works (old links).
+ * /property, /marketing, /wellbeing and /about. /apps still works (old links).
  * vercel.json rewrites every path to index.html.
  * -------------------------------------------------------------*/
 
@@ -13,6 +13,7 @@ const PAGES = {
   '/systems': { title: 'Systems — SEYN', Page: Systems },
   '/property': { title: 'Property — SEYN', Page: Property },
   '/marketing': { title: 'Marketing — SEYN', Page: Marketing },
+  '/wellbeing': { title: 'Wellbeing — SEYN', Page: Wellbeing },
   '/apps': { title: 'Systems — SEYN', Page: Systems },
   '/about': { title: 'About — SEYN', Page: About },
 }
@@ -229,16 +230,16 @@ function Home() {
     <>
       <header className="hero wrap" id="top">
         <div className="hero-meta eyebrow">
-          <span>SEYN · systems · property · marketing</span>
+          <span>SEYN · systems · property · marketing · wellbeing</span>
           <span>United Kingdom</span>
         </div>
         <h1>
           Be <span className="u">seyn</span>.
         </h1>
         <p className="sub">
-          Systems that make businesses, property and artists perform. AI and
-          automation, property analysis and marketing, each one built and
-          tested on real work first.
+          Systems that help businesses, property, artists and people perform.
+          AI and automation, property analysis, marketing and wellbeing, each
+          one built and tested on real work first.
         </p>
         <div className="ctas">
           <CallButton solid />
@@ -252,7 +253,7 @@ function Home() {
       <section className="section wrap">
         <div className="sec-head rv">
           <h2>
-            Three ways <em className="serif italic">in</em>
+            Four ways <em className="serif italic">in</em>
           </h2>
           <span className="eyebrow">one idea</span>
         </div>
@@ -419,6 +420,9 @@ function Property() {
 function Marketing() {
   return <Division d={division('marketing')} />
 }
+function Wellbeing() {
+  return <Division d={division('wellbeing')} />
+}
 
 function About() {
   const P = ABOUT
@@ -465,6 +469,7 @@ const NAV = [
   { to: '/systems', label: 'Systems' },
   { to: '/property', label: 'Property' },
   { to: '/marketing', label: 'Marketing' },
+  { to: '/wellbeing', label: 'Wellbeing' },
   { to: '/about', label: 'About' },
 ]
 

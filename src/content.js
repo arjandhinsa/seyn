@@ -54,7 +54,7 @@ export const ABOUT = {
   essay: [
     'Everyone wants to be seyn. SEYN is a creative studio that makes the unfulfilling parts of life and work easier, then helps you make the rest better, and builds a community where everyone gets to be seen.',
     "Easier comes first. We automate the repetitive work that drains your time and attention. Better comes next. There's a lot to learn in and around that work, and the time we give back goes into something that grows you or your business. Easier on its own isn't the goal: free time with nothing new in it turns into boredom.",
-    "Systems automates the processes that waste your time, then learns from the data they produce, so the same effort returns far more. Property puts the numbers in front of you before you commit to the biggest purchase most people ever make, so a deal is a decision, not a gamble. Marketing makes sure the right people see what you've built, because your work can solve someone else's problem only if they can find it.",
+    "Systems automates the processes that waste your time, then learns from the data they produce, so the same effort returns far more. Property puts the numbers in front of you before you commit to the biggest purchase most people ever make, so a deal is a decision, not a gamble. Marketing makes sure the right people see what you've built, because your work can solve someone else's problem only if they can find it. Wellbeing helps people feel at ease being seen at all, because none of the rest matters if you can't show up.",
     "The mission is to make the whole world seyn: to get good work, good businesses and good people in front of the ones who need them. What you see here is the outside. Work with us, and you'll see the rest.",
   ],
   principles: [
@@ -104,8 +104,8 @@ export const DIVISIONS = [
     forWho:
       'Appointment-based businesses first: opticians, dentists, physios, vets, clinics and salons.',
     workTitle: 'Built in-house',
-    workEyebrow: 'products and research',
-    products: ['recyn', 'seynsei'],
+    workEyebrow: 'in pilot',
+    products: ['recyn'],
   },
   {
     key: 'property',
@@ -166,6 +166,31 @@ export const DIVISIONS = [
       footer: 'Follow it on @getseyn',
       href: 'https://instagram.com/getseyn',
     },
+  },
+  {
+    key: 'wellbeing',
+    idx: 'IV.',
+    name: 'Wellbeing',
+    to: '/wellbeing',
+    tag: 'people',
+    blurb: 'Tools that help people feel at ease being seen. Small steps, a calm coach, and checks that keep it safe.',
+    eyebrow: 'SEYN Wellbeing',
+    status: 'in research',
+    intro:
+      'Tools that help people grow more comfortable being seen. Grounded in CBT, built with care, and checked properly before anything ships.',
+    services: [
+      { title: 'Graded challenges', body: 'Small real-world steps, from a moment of eye contact to the conversations you avoid.' },
+      { title: 'Progress you can see', body: 'Rate the anxiety before and after each step, and watch it come down.' },
+      { title: 'A calm coach', body: 'A CBT-informed coach to talk each step through, at your pace.' },
+      { title: 'Checked for safety', body: 'Every coaching conversation is graded, so the coach can be trusted before it reaches you.' },
+    ],
+    forWho: 'Anyone who wants to feel more at ease being seen, starting with social confidence.',
+    note:
+      'SEYN Wellbeing tools are for self-help. They are not therapy and do not replace care from a qualified professional.',
+    workTitle: 'Built in-house',
+    workEyebrow: 'in research',
+    enquirySubject: 'Wellbeing',
+    products: ['seynsei'],
   },
 ]
 
