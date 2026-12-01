@@ -244,3 +244,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 /* number, title, description and tag centred vertically in each row */
 .row { align-items: center; }
 @media (max-width: 760px) { .row { align-items: baseline; } }
+
+/* home hero starts at the same height as the other pages */
+.hero { padding-top: 80px; }
+.hero-meta { margin-bottom: 48px; }
