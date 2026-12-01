@@ -236,9 +236,9 @@ function Home() {
           Be <span className="u">seyn</span>.
         </h1>
         <p className="sub">
-          Systems that help businesses, property and people perform. AI and
-          automation, property analysis and wellbeing, each one built and
-          tested on real work first.
+          We make the hard parts of work and life easier, then help you make
+          the rest better. Automation for businesses, numbers for property,
+          tools for people.
         </p>
         <div className="ctas">
           <CallButton solid />
