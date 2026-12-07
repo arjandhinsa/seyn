@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
 import './App.css'
-import { APPS, ABOUT, CONTACT, DIVISIONS } from './content'
+import { HOME, SEYNSEI, INTEREST, ABOUT, CONTACT } from './content'
 
 /* ---------------------------------------------------------------
- * Tiny router — no dependency. Pages live at /, /systems,
- * /property, /wellbeing and /about. /apps still works (old links).
+ * Tiny router — no dependency. Pages live at /, /seynsei and
+ * /about. Old division links (/systems etc.) go to /seynsei.
  * vercel.json rewrites every path to index.html.
  * -------------------------------------------------------------*/
 
 const PAGES = {
   '/': { title: 'SEYN — be seyn', Page: Home },
-  '/systems': { title: 'Systems — SEYN', Page: Systems },
-  '/property': { title: 'Property — SEYN', Page: Property },
-  '/wellbeing': { title: 'Wellbeing — SEYN', Page: Wellbeing },
-  '/apps': { title: 'Systems — SEYN', Page: Systems },
+  '/seynsei': { title: 'SEYNSEI — SEYN', Page: Seynsei },
+  // old links from earlier versions of the site
+  '/systems': { title: 'SEYNSEI — SEYN', Page: Seynsei },
+  '/property': { title: 'SEYNSEI — SEYN', Page: Seynsei },
+  '/wellbeing': { title: 'SEYNSEI — SEYN', Page: Seynsei },
+  '/apps': { title: 'SEYNSEI — SEYN', Page: Seynsei },
   '/about': { title: 'About — SEYN', Page: About },
 }
 
@@ -214,12 +216,22 @@ function PageHero({ eyebrow, title, children }) {
 function CallButton({ solid = false, subject }) {
   const href = subject ? CONTACT.href.replace(/subject=[^&]*/, `subject=${encodeURIComponent(subject)}`) : CONTACT.href
   return (
+    <a className={`btn${solid ? ' btn--solid' : ''}`} href={href}>
+      {CONTACT.label}
+    </a>
+  )
+}
+
+function InterestButton({ solid = true }) {
+  const href = INTEREST.href || 'mailto:hello@seyn.co.uk?subject=SEYNSEI%20interest'
+  const external = href.startsWith('http')
+  return (
     <a
       className={`btn${solid ? ' btn--solid' : ''}`}
       href={href}
-      {...(CONTACT.href.startsWith('mailto:') ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
+      {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
     >
-      {CONTACT.label}
+      {INTEREST.label}
     </a>
   )
 }
@@ -229,21 +241,21 @@ function Home() {
     <>
       <header className="hero wrap" id="top">
         <div className="hero-meta eyebrow">
-          <span>SEYN · systems · property · wellbeing</span>
+          <span>SEYN</span>
           <span>United Kingdom</span>
         </div>
         <h1>
           Be <span className="u">seyn</span>.
         </h1>
         <p className="sub">
-          We make the hard parts of work and life easier, then help you make
-          the rest better. Automation for businesses, numbers for property,
-          tools for people.
+          <em>{HOME.line}</em> {HOME.sub}
         </p>
         <div className="ctas">
-          <CallButton solid />
-          <Link className="btn" to="/systems">
-            See what we do
+          <Link className="btn btn--solid" to="/seynsei">
+            See SEYNSEI
+          </Link>
+          <Link className="btn" to="/about">
+            About
           </Link>
         </div>
         <Eye />
@@ -252,172 +264,82 @@ function Home() {
       <section className="section wrap">
         <div className="sec-head rv">
           <h2>
-            Three ways <em className="serif italic">in</em>
+            Made, and <em className="serif italic">making</em>
           </h2>
-          <span className="eyebrow">one idea</span>
+          <span className="eyebrow">between appointments</span>
         </div>
         <div className="ledger rv">
-          {DIVISIONS.map((d) => (
-            <Link className="row row--link" to={d.to} key={d.key}>
-              <span className="idx">{d.idx}</span>
-              <h3>{d.name}</h3>
-              <p>{d.blurb}</p>
-              <span className="tag">{d.tag} →</span>
-            </Link>
-          ))}
+          {HOME.slots.map((s) =>
+            s.to ? (
+              <Link className="row row--link" to={s.to} key={s.idx}>
+                <span className="idx">{s.idx}</span>
+                <h3>{s.name}</h3>
+                <p>{s.blurb}</p>
+                <span className="tag">{s.tag} →</span>
+              </Link>
+            ) : (
+              <div className="row" key={s.idx}>
+                <span className="idx">{s.idx}</span>
+                <h3>{s.name}</h3>
+                <p>{s.blurb}</p>
+                <span className="tag">{s.tag}</span>
+              </div>
+            ),
+          )}
         </div>
       </section>
 
       <section className="section wrap about">
-        <span className="eyebrow rv">The mission</span>
-        <p className="rv big-line">
-          Many forms. One idea. To make the whole world{' '}
-          <em>seyn.</em>
-        </p>
+        <span className="eyebrow rv">Proof before promises</span>
+        <p className="rv big-line">{HOME.proof}</p>
       </section>
     </>
   )
 }
 
-function AppCard({ app }) {
-  return (
-    <div className="card">
-      <Status label={app.status} />
-      <Mark name={app.key} />
-      <h3>{app.name}</h3>
-      <div className="tagline">{app.tagline}</div>
-      <p>{app.body}</p>
-
-      {app.verticals && (
-        <div className="chips">
-          {app.verticals.map((v) => (
-            <span key={v}>{v}</span>
-          ))}
-        </div>
-      )}
-
-      {app.sub && (
-        <div className="sub-item">
-          <div className="sub-head">
-            <h4>{app.sub.name}</h4>
-            {!app.sub.link && <span className="soon">{app.sub.soon}</span>}
-          </div>
-          <p>{app.sub.body}</p>
-          {app.sub.link && (
-            <a className="go" href={app.sub.link.href} target="_blank" rel="noopener noreferrer">
-              {app.sub.link.label}
-            </a>
-          )}
-        </div>
-      )}
-
-      {app.link ? (
-        <a className="go" href={app.link.href} target="_blank" rel="noopener noreferrer">
-          {app.link.label}
-        </a>
-      ) : (
-        <span className="go go--muted">In the works</span>
-      )}
-    </div>
-  )
-}
-
-function LabCard({ lab }) {
-  return (
-    <div className="card">
-      <Status label={lab.status} />
-      <Mark name={lab.mark} />
-      <h3>{lab.name}</h3>
-      <div className="tagline">{lab.tagline}</div>
-      <p>{lab.body}</p>
-      {lab.href ? (
-        <a className="go" href={lab.href} target="_blank" rel="noopener noreferrer">
-          {lab.footer}
-        </a>
-      ) : (
-        <span className="go go--muted">{lab.footer}</span>
-      )}
-    </div>
-  )
-}
-
-function Division({ d }) {
-  const products = APPS.filter((a) => d.products.includes(a.key))
+function Seynsei() {
+  const S = SEYNSEI
   return (
     <>
-      <PageHero
-        eyebrow={`${d.eyebrow} · ${d.status}`}
-        title={
-          d.heroLead ? (
-            <>
-              {d.heroLead} <span className="u">seyn</span>.
-            </>
-          ) : (
-            <>
-              SEYN <span className="u">{d.name.toLowerCase()}</span>.
-            </>
-          )
-        }
-      >
-        {d.intro}
+      <PageHero eyebrow={`SEYNSEI · ${S.status}`} title={<>SEYN<span className="u">SEI</span>.</>}>
+        {S.intro}
       </PageHero>
 
+      <section className="section section--tight wrap about">
+        <p className="rv big-line">{S.headline}</p>
+      </section>
+
       <section className="section section--tight wrap">
-        <div className="sec-head rv">
-          <h2>
-            What we <em className="serif italic">do</em>
-          </h2>
-          <span className="eyebrow">{d.services.length} services</span>
-        </div>
         <div className="ledger rv">
-          {d.services.map((s, i) => (
-            <div className="row row--principle" key={s.title}>
+          {S.features.map((f, i) => (
+            <div className="row row--principle" key={f.title}>
               <span className="idx">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{s.title}</h3>
-              <p>{s.body}</p>
+              <h3>{f.title}</h3>
+              <p>{f.body}</p>
             </div>
           ))}
         </div>
       </section>
 
-      {(products.length > 0 || d.lab) && (
-        <Band id={`${d.key}-work`}>
-          <div className="sec-head rv">
-            <h2>{d.workTitle}</h2>
-            <span className="eyebrow">{d.workEyebrow}</span>
-          </div>
-          <div className="cards cards--three rv">
-            {products.map((a) => (
-              <AppCard app={a} key={a.key} />
-            ))}
-            {d.lab && <LabCard lab={d.lab} />}
-          </div>
-        </Band>
-      )}
+      <Band id="interest">
+        <div className="sec-head rv">
+          <h2>
+            Be <em className="serif italic">first</em>
+          </h2>
+          <span className="eyebrow">{S.status}</span>
+        </div>
+        <p className="rv big-line">{S.pilot}</p>
+        <div className="cta-row rv">
+          <InterestButton />
+        </div>
+        <p className="rv fine">{INTEREST.privacy}</p>
+      </Band>
 
       <section className="section wrap about">
-        <span className="eyebrow rv">Who it's for</span>
-        <p className="rv big-line">{d.forWho}</p>
-        {d.note && <p className="rv fine">{d.note}</p>}
-        <div className="cta-row rv">
-          <CallButton solid subject={d.enquirySubject} />
-        </div>
+        <p className="rv fine">{S.note}</p>
       </section>
     </>
   )
-}
-
-const division = (key) => DIVISIONS.find((x) => x.key === key)
-
-// Function declarations (not consts) so PAGES at the top of the file can use them.
-function Systems() {
-  return <Division d={division('systems')} />
-}
-function Property() {
-  return <Division d={division('property')} />
-}
-function Wellbeing() {
-  return <Division d={division('wellbeing')} />
 }
 
 function About() {
@@ -452,6 +374,9 @@ function About() {
             </div>
           ))}
         </div>
+        <div className="cta-row rv">
+          <CallButton />
+        </div>
       </section>
     </>
   )
@@ -462,9 +387,7 @@ function About() {
  * -------------------------------------------------------------*/
 
 const NAV = [
-  { to: '/systems', label: 'Systems' },
-  { to: '/property', label: 'Property' },
-  { to: '/wellbeing', label: 'Wellbeing' },
+  { to: '/seynsei', label: 'SEYNSEI' },
   { to: '/about', label: 'About' },
 ]
 
