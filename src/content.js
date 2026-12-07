@@ -7,7 +7,7 @@
 
 export const HOME = {
   line: 'Easier, then better.',
-  sub: 'Tools for the time between appointments.',
+  sub: 'An improvement brand: ideas, tools and stories for getting a little better every day.',
   // What's been made and what's coming. Leave `to` off a slot to
   // keep it unnamed and unlinked.
   slots: [
@@ -21,7 +21,7 @@ export const HOME = {
     {
       idx: 'II.',
       name: '—',
-      blurb: 'Next, between appointments.',
+      blurb: 'Next.',
       tag: '2027',
     },
   ],
@@ -67,10 +67,10 @@ export const INTEREST = {
 export const ABOUT = {
   opening: 'Easier, then better.',
   essay: [
-    'Most of the work in any appointment-based service happens in the gaps: between sessions, between visits, between one check-up and the next. That time is where people drift, forget, or quietly stop. SEYN builds for it.',
-    'Easier comes first: take away the friction that stops the work happening at all. Better comes next: make what is left fit the person, so the time between appointments actually moves them forward.',
+    'SEYN is about improvement: getting a little better, steadily, at the things that matter. Most people know what they want to change. What stops them is friction, and no clear next step.',
+    'Easier comes first: take away the friction that stops the work happening at all. Better comes next: make the next step fit the person, so each one actually moves them forward.',
     'SEYN began as postgraduate research into how to tell whether a therapy chatbot is actually safe and helpful. That question, how do you know it works?, is the one SEYN asks of everything it builds.',
-    'Mental health comes first, because that is where the gap matters most. The mission is to make the whole world seyn.',
+    'SEYNSEI is the first tool, because feeling at ease being seen comes before everything else. The mission is to make the whole world seyn.',
   ],
   principles: [
     { no: 'I', title: 'Easier, then better', body: 'Remove the friction first, then make what remains fit the person.' },

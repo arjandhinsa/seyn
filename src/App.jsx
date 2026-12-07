@@ -266,7 +266,7 @@ function Home() {
           <h2>
             Made, and <em className="serif italic">making</em>
           </h2>
-          <span className="eyebrow">between appointments</span>
+          <span className="eyebrow">improvement</span>
         </div>
         <div className="ledger rv">
           {HOME.slots.map((s) =>
