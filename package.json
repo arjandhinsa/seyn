@@ -3,12 +3,20 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
+    "build": "vite build && vite build --ssr src/server.jsx --outDir .server && node tools/prerender.mjs",
+    "serve": "node tools/serve.mjs",
+    "test": "npm run build && node --test test/*.test.js",
+    "og": "npm run build && node tools/og.mjs",
+    "screens": "npm run build && node tools/screens.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/fraunces": "^6.0.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"
   },
@@ -16,6 +24,8 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@vitejs/plugin-react": "^4.3.4",
+    "axe-core": "^4.14.1",
+    "playwright": "^1.66.1",
     "vite": "^6.0.0"
   }
 }

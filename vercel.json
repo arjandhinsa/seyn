@@ -1,3 +1,27 @@
 {
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/dispenseyn", "destination": "/optiseyn", "permanent": false },
+    { "source": "/screyn", "destination": "/", "permanent": false },
+    { "source": "/property", "destination": "/", "permanent": false },
+    { "source": "/wellbeing", "destination": "/seynsei", "permanent": false },
+    { "source": "/systems", "destination": "/", "permanent": false },
+    { "source": "/apps", "destination": "/", "permanent": false },
+    { "source": "/music", "destination": "/", "permanent": false },
+    { "source": "/marketing", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
 }

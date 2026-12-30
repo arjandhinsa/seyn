@@ -1,32 +1,40 @@
-# SEYN — Landing Page
+# SEYN website
 
-SEYN: music and apps at [www.seyn.co.uk](https://www.seyn.co.uk).
+Made on 30 December 2026 from the version that won the comparison (`../site-final`). Shorter, with each trade's own form.
 
-## Tech Stack
+## Look at it
 
-- React + Vite
-- Deployed on Vercel
+Double-click `Open site.command`. Your browser opens the site at `http://127.0.0.1:4183`. Keep the small window open while you look. If macOS blocks it, right-click it and choose Open.
 
-## Running Locally
+## What's on the homepage
 
-```bash
+One idea to a screen.
+
+1. "Have you seyn it?", with a button for each person that jumps to their own puzzle
+2. OPTISEYN and SEYNSEI, a screen each: the name, its own puzzle and what the prototype does today
+3. "When did it last go wrong?", with one button for each trade's form, then "Be seyn."
+
+The puzzles are only on the homepage. Each product's page shows the finished screen, then its steps (built and planned), where it's going and what it doesn't do. OPTISEYN's page also shows what the real prototype says.
+
+## Change things
+
+```sh
 npm install
-npm run dev
+npm run dev       # see changes as you make them
+npm test          # 38 tests. First time: npx playwright install chromium
+npm run og        # redraw the preview pictures after changing a heading or drawing
 ```
 
-## Deploy to Vercel
+| To change | Go to |
+|---|---|
+| Any words | `src/content/` |
+| A product, its homepage lines and its steps | `src/content/products.js`. One entry adds it everywhere |
+| What's built and what's planned | The `path` list in `products.js`. Add `now: true` to a step once it's true |
+| The picture of the prototype | `public/optiseyn-panel.webp`, and `shot` in `products.js` |
+| The two puzzles: words, examples and answers | `src/content/puzzles.js`. Run a new example through the prototype first |
+| The made-up glasses orders | `src/parts/orders.js` |
+| Colours and typefaces | `src/styles/tokens.css` |
+| Company number and address | `src/content/site.js`. The address is empty until there's a new registered office |
+| A form's address | The `band` of that product in `products.js`, then `privacy.js` |
 
-1. Push to GitHub
-2. Import in Vercel dashboard
-3. Point `www.seyn.co.uk` DNS to Vercel
-
-## Editing content
-
-Everything editable (song titles, release status, Spotify links, app copy,
-the About page text) is in `src/content.js`. Pages: `/`, `/music`, `/apps`, `/about`.
-
-## Products
-
-- **SEYNSEI**: social confidence coach ([seynsei.seyn.co.uk](https://seynsei.seyn.co.uk)), plus its evaluation judge
-- **SCREYN**: buy-to-let vs buy-to-flip property deal analyser
-- **RECYN**: recall system for appointment-based businesses ([recall.seyn.co.uk](https://recall.seyn.co.uk))
+What was decided and what to check: [docs/NOTES.md](docs/NOTES.md)

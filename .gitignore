@@ -2,4 +2,9 @@ node_modules
 
 _backup-*/
 dist/
+.server/
+test-results/
 .DS_Store
+
+.env*
+.vercel

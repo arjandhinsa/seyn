@@ -1,0 +1,17 @@
+/* The colours and typefaces. Clear glass, and the deep green you see at its edge. */
+:root {
+  --glass: #F0F5F3;
+  --white: #FFFFFF;
+  --ink: #0A2826;
+  --ink-2: #48605D;
+  --teal: #407373;
+  --edge: #0A2826;
+  --pale: #E4EFEC;
+  --quiet: #92B2AE;
+  --dim: #54807B;
+  --rule: rgba(10, 40, 38, 0.16);
+  --rule-dark: rgba(228, 239, 236, 0.14);
+
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --sans: 'Archivo Variable', system-ui, -apple-system, sans-serif;
+}
