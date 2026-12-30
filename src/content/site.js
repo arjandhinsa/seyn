@@ -12,13 +12,17 @@ export const site = {
 }
 
 // The footer shows each one once it's here. The build prints a warning while either is empty.
-// The registered office is waiting for a new address. Never put a home address here.
+// registeredOffice is for the permanent address. Never put a home address here: this file is on GitHub.
 export const company = {
   legalName: 'SEYN Ltd',
   registeredIn: 'England and Wales',
   companyNumber: '16484405',
   registeredOffice: '',
 }
+
+// Until there's a permanent address, the current one can be shown on the privacy page only, hidden from search engines.
+// It's typed into Vercel as the setting VITE_REGISTERED_OFFICE, so it's never in the code. It's ignored once registeredOffice is filled in.
+export const officeForNow = company.registeredOffice ? '' : (import.meta.env?.VITE_REGISTERED_OFFICE ?? '').trim()
 
 /** An email link, with the subject filled in. */
 export const mail = (subject) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`

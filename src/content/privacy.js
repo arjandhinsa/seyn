@@ -7,6 +7,9 @@ export const description = 'What this website keeps about you: very little. No a
 export const heading = '*Privacy*.'
 export const updated = 'Last changed 30 December 2026.'
 
+// Only shown while there's an address in Vercel's settings: see officeForNow in site.js.
+export const office = (address) => ({ title: 'Company details', body: `SEYN Ltd. Registered in England and Wales, company number 16484405. Registered office: ${address}.` })
+
 export const sections = [
   { title: 'This site', body: 'This site is run by SEYN Ltd. It has no accounts, cookies or tracking.' },
   { title: 'Hosting', body: "It's hosted by Vercel, which keeps basic technical logs." },

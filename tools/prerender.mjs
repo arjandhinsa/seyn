@@ -6,8 +6,11 @@ import { pathToFileURL } from 'node:url'
 const root = resolve(import.meta.dirname, '..')
 const dist = join(root, 'dist')
 const load = (file) => import(pathToFileURL(join(root, file)).href)
-const { notFound, render, routes } = await load('.server/server.js')
+const { notFound, officeForNow, render, routes } = await load('.server/server.js')
 const { company, site } = await load('src/content/site.js')
+
+// While the privacy page shows an address for now, search engines are asked to leave that page out.
+const hidden = (path) => Boolean(officeForNow) && path === '/privacy'
 
 const shell = readFileSync(join(dist, 'index.html'), 'utf8')
 const escape = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -43,9 +46,9 @@ function head({ path, title, description }) {
       `<meta property="og:image:height" content="630" />`,
       `<meta name="twitter:card" content="summary_large_image" />`,
     )
-  } else {
-    tags.push('<meta name="robots" content="noindex" />')
   }
+  if (!path) tags.push('<meta name="robots" content="noindex" />')
+  if (hidden(path)) tags.push('<meta name="robots" content="noindex, noarchive" />')
   return tags.join('\n    ')
 }
 
@@ -63,7 +66,7 @@ function write(file, route) {
 for (const route of routes) write(route.path === '/' ? 'index.html' : `${route.path.slice(1)}.html`, route)
 write('404.html', notFound)
 
-const entries = routes.map((r) => `  <url><loc>${site.url}${r.path}</loc></url>`).join('\n')
+const entries = routes.filter((r) => !hidden(r.path)).map((r) => `  <url><loc>${site.url}${r.path}</loc></url>`).join('\n')
 writeFileSync(
   join(dist, 'sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`,
@@ -71,4 +74,5 @@ writeFileSync(
 
 console.log(`Wrote ${routes.length} pages, 404.html and sitemap.xml`)
 if (!company.companyNumber) console.warn('WARNING: the company number is empty. Add it in src/content/site.js.')
-if (!company.registeredOffice) console.warn('WARNING: the registered office is empty. Add it in src/content/site.js.')
+if (officeForNow) console.log('The registered office is on the privacy page only, from VITE_REGISTERED_OFFICE.')
+else if (!company.registeredOffice) console.warn('WARNING: the registered office is empty. Add it in src/content/site.js, or as VITE_REGISTERED_OFFICE in Vercel.')

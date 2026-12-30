@@ -3,5 +3,6 @@ import { renderToString } from 'react-dom/server'
 import { Frame } from './parts/Frame'
 
 export { notFound, routes } from './routes'
+export { officeForNow } from './content/site'
 
 export const render = (route) => renderToString(<Frame route={route} />)

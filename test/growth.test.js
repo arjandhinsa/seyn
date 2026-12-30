@@ -119,3 +119,19 @@ test("12. React's own checks find no mismatch between the built page and the liv
     copy.remove()
   }
 })
+
+test('11. an address set in Vercel is on the privacy page only, and hidden from search engines', () => {
+  const copy = buildCopy(() => {}, { VITE_REGISTERED_OFFICE: '1 Test Street, Testtown, TE1 1ST' })
+  try {
+    for (const path of ['/', '/optiseyn', '/seynsei', '/about']) {
+      assert.doesNotMatch(readPage(path, copy.dist), /Test Street/, path)
+      assert.doesNotMatch(readPage(path, copy.dist), /noindex/, path)
+    }
+    const page = readPage('/privacy', copy.dist)
+    assert.match(text(page), /Registered office: 1 Test Street, Testtown, TE1 1ST\./)
+    assert.match(page, /<meta name="robots" content="noindex, noarchive"/)
+    assert.doesNotMatch(readFileSync(join(copy.dist, 'sitemap.xml'), 'utf8'), /privacy/)
+  } finally {
+    copy.remove()
+  }
+})

@@ -1,6 +1,6 @@
 # SEYN website
 
-Made on 30 December 2026 from the version that won the comparison (`../site-final`). Shorter, with each trade's own form.
+Live at www.seyn.co.uk since 30 December 2026. Earlier versions are in `../old-websites`.
 
 ## Look at it
 
@@ -21,7 +21,7 @@ The puzzles are only on the homepage. Each product's page shows the finished scr
 ```sh
 npm install
 npm run dev       # see changes as you make them
-npm test          # 38 tests. First time: npx playwright install chromium
+npm test          # 39 tests. First time: npx playwright install chromium
 npm run og        # redraw the preview pictures after changing a heading or drawing
 ```
 
@@ -34,7 +34,7 @@ npm run og        # redraw the preview pictures after changing a heading or draw
 | The two puzzles: words, examples and answers | `src/content/puzzles.js`. Run a new example through the prototype first |
 | The made-up glasses orders | `src/parts/orders.js` |
 | Colours and typefaces | `src/styles/tokens.css` |
-| Company number and address | `src/content/site.js`. The address is empty until there's a new registered office |
+| Company number and address | `src/content/site.js`, for a permanent address. Until then, `VITE_REGISTERED_OFFICE` in Vercel's settings puts the current one on the privacy page only |
 | A form's address | The `band` of that product in `products.js`, then `privacy.js` |
 
 What was decided and what to check: [docs/NOTES.md](docs/NOTES.md)
